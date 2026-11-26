@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="https://9eye.org">Website</a> ·
+  <a href="docs/README.md"><strong>Documentation</strong></a> ·
   <a href="#features">Features</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -53,6 +54,7 @@ app, and lets AI apps and its own agents do the routine work under the same perm
 
 ## Contents
 
+- [Documentation](#documentation)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Quick start](#quick-start)
@@ -63,6 +65,16 @@ app, and lets AI apps and its own agents do the routine work under the same perm
 - [Contributing](#contributing)
 - [Work with 9eye Studio](#work-with-9eye-studio)
 - [License](#license)
+
+## Documentation
+
+The full documentation is in **[docs/](docs/README.md)**: an [overview](docs/overview.md), every
+[feature](docs/features.md), a page for each part ([Media](docs/guide/media.md),
+[Layouts](docs/guide/layouts.md), [Scheduling](docs/guide/scheduling.md), [Playlist](docs/guide/playlist.md),
+[Ads](docs/guide/ads.md), [Settings](docs/guide/settings.md)), [AI agents](docs/ai-agents.md),
+[what AI may do](docs/ai-access.md), the [MCP tool reference](docs/mcp-tools.md),
+[workflows](docs/workflows.md), [installation](docs/installation.md), [architecture](docs/architecture.md),
+[security](docs/security.md), the [roadmap](docs/roadmap.md) and a [FAQ](docs/faq.md).
 
 ## Features
 
@@ -103,7 +115,7 @@ rotation lists, related items, bulk edit and **Create series**.
 ### AI — an MCP server, a permission table, and a team of agents
 
 - **MCP server** at `/api/mcp` for Claude, ChatGPT, Grok or your own agents, with personal access
-  tokens (only their SHA-256 is stored) and 75+ tools named after the work, not the endpoints —
+  tokens (only their SHA-256 is stored) and 79 tools named after the work, not the endpoints —
   **[connect an AI app in two steps](docs/mcp.md)**.
 - **What AI may do:** one table per company — part × action (Read · Change · Create and delete ·
   Approve · Export), each *Allowed*, *Ask first* or *Off*; tokens and agents can only be narrower.

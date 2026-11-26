@@ -78,17 +78,21 @@ admin's: `"command": "docker", "args": ["run", "--rm", "-i", "9eye", "mcp"]`.
 
 ## What the tools cover
 
-75+ tools, named after the work, not the endpoints. They answer in plain text a model reads well:
-clock times and lengths as timecode, ids for the next call.
+79 tools, named after the work, not the endpoints. They answer in plain text a model reads well:
+clock times and lengths as timecode, ids for the next call. Every tool, with its inputs, is in the
+**[MCP tool reference](mcp-tools.md)**.
 
 | Part | Read | Change |
 |---|---|---|
 | **Channels and layouts** | `list_channels` `get_channel` `get_layout` | `create_channel` `edit_channel` `create_layout` `clone_layout` `rename_layout` `edit_layout` `delete_layout` `create_block_type` `edit_block_type` `delete_block_type` `create_break_list` `edit_break_list` `delete_break_list` `edit_break_positions` |
-| **Scheduling** | `list_plans` `get_plan` | `create_plan` `edit_plan` `place_airings` `move_airings` `remove_airings` `copy_week` `shift_episodes` `replace_items` `split_plan` `delete_plan` `confirm_plan` |
-| **Playlist** | `list_weeks` `get_day_playlist` | `create_weeks` `rename_week` `delete_week` `fill_day` `edit_day` `approve_day` `reopen_day` `export_day` |
+| **Scheduling** | `list_plans` `get_plan` | `create_plan` `edit_plan` `place_airings` (auto, copy week, rotation, block by block, repeats) `remove_airings` `shift_episodes` `replace_items` `move_airings` `duplicate_plan` `split_plan` `delete_plan` `confirm_plan` |
+| **Playlist** | `list_weeks` `get_day_playlist` `check_day` `export_day` | `create_weeks` `rename_week` `delete_week` `fill_day` `edit_day` `approve_day` `reopen_day` |
 | **Ads** | `list_clients` `list_deals` `get_deal` `get_campaign` | `create_client` `edit_client` `delete_client` `create_deal` `edit_deal` `delete_deal` `create_campaigns` `edit_campaign` `delete_campaign` `book_campaign_spots` `remove_campaign_spots` `confirm_campaign` |
-| **Media** | `search_media` `list_categories` `get_title` `get_rotation_lists` | `create_category` `edit_category` `create_title` `edit_title` `create_item` `create_episodes` `create_cut` `edit_media` `delete_media` `create_rotation_list` `clone_rotation_list` `edit_rotation_list` `add_to_rotation_list` `delete_rotation_list` `edit_relations` |
+| **Media** | `search_media` `list_categories` `get_title` `get_rotation_lists` | `create_category` `edit_category` `create_title` `edit_title` `create_item` `create_episodes` `create_cut` `recut` `edit_media` `delete_media` `create_rotation_list` `clone_rotation_list` `edit_rotation_list` `add_to_rotation_list` `shuffle_rotation_list` `delete_rotation_list` `edit_relations` |
 | **Every part** | | `undo_change` |
+
+`export_day` changes nothing in 9eye: it answers a day's playout file, and the table's Export column
+decides it.
 
 Every change tool **previews first** (`apply: false`) and applies only the version it showed; every
 applied change can be put back with `undo_change` while nobody changed it since, and lands in the audit
