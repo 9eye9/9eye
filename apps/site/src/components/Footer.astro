@@ -1,5 +1,5 @@
 ---
-import { BRAND, FOOTER, TAGLINE } from '../site';
+import { BRAND, FOOTER, TAGLINE, GITHUB, LICENSE } from '../site';
 import Mark from './Mark.astro';
 
 const path = Astro.url.pathname.replace(/\.html$/, '') || '/';
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© {year} {BRAND}. All rights reserved.</span>
+      <span>© {year} {BRAND}. Open source under the <a href={GITHUB}>{LICENSE} license</a>.</span>
       <nav aria-label="Legal"><a href="/privacy">Privacy policy</a><a href="/contact">Contact</a></nav>
     </div>
   </div>

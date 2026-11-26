@@ -1,11 +1,11 @@
 # 9eye
 
-> 9eye is broadcast scheduling and TV traffic software with AI agents built in, for linear, FAST and streaming channels anywhere in the world. 9eye Studio, the team behind it, builds workflow automation, validators and AI agents for other companies as fixed-price projects.
+> 9eye is open-source (AGPL-3.0) broadcast scheduling and TV traffic software with AI agents built in, for linear, FAST and streaming channels anywhere in the world. 9eye Studio, the team behind it, builds workflow automation, validators and AI agents for other companies as fixed-price projects.
 
 Key facts:
 - Covers catalog, week templates, programme and series orders, ad and promo placement, frame-accurate playlists, checks before air, playout export (BXF) and as-run reconciliation.
 - Ten AI agents (in preview) plan the week, time playlists, place ads and promos, handle live changes and reconcile the as-run log; a person approves every change. Any MCP-capable AI can connect.
-- Pricing per channel per month: Platform $999, Platform + AI agents $2,390. Early access.
+- Free and open source under AGPL-3.0, AI agents included: https://github.com/9eye9/9eye. 9eye Studio sets it up, moves data in and builds custom agents as fixed-price projects.
 - Contact: studio@9eye.org
 
 ## Product
@@ -15,7 +15,8 @@ Key facts:
 - [Platform](https://9eye.org/platform): scheduling from catalog to as-run
 - [TV traffic software](https://9eye.org/tv-traffic-software): ads, promos and breaks
 - [FAST channel scheduling](https://9eye.org/fast-channel-scheduling): playlists and EPG for FAST and streaming channels
-- [Pricing](https://9eye.org/pricing)
+- [Pricing: free and open source](https://9eye.org/pricing)
+- [Source code on GitHub](https://github.com/9eye9/9eye)
 - [Request a demo](https://9eye.org/demo)
 
 ## 9eye Studio

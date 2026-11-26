@@ -1,13 +1,17 @@
 ---
+// Pricing: 9eye is open source (AGPL-3.0; user, 2026-11-27). The software is free, AI agents included;
+// 9eye Studio sells help with it (set-up, moving data in, connections, custom agents) per project.
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import { BRAND, PRICES, money, yearlyMonthly } from '../site';
+import { BRAND, GITHUB, LICENSE, STUDIO } from '../site';
 import { faqPage, softwareApplication, type Faq as FaqItem } from '../seo';
 
 const PLANS = [
   {
-    name: 'Platform', featured: false, for: 'The complete scheduling and traffic system, run by your team.', monthly: PRICES.platform, lead: 'Includes',
+    name: 'Open source', featured: false, price: 'Free', unit: `${LICENSE} license`,
+    for: 'The whole platform, AI agents included, on your own servers or cloud.',
+    cta: { href: GITHUB, label: 'Get it on GitHub' }, lead: 'Includes',
     items: [
       'Catalog with segments, air windows and rotation lists',
       'Week templates with linked ad breaks',
@@ -15,60 +19,59 @@ const PLANS = [
       'Ad and promo placement with clash codes',
       'Frame-accurate day playlists',
       'Validators and playlist checks before air',
-      'Playout export (BXF and automation formats) and EPG',
-      'As-run reconciliation and reports',
-      'Roles, users and multiple channels',
-      'Updates and support by e-mail',
+      'Playout export and EPG',
+      'AI agents on every page, rooms where they work together, and agents you build yourself',
+      'An MCP server for Claude, ChatGPT, Grok or your own agent',
+      'Roles, users and as many channels as you run',
     ],
   },
   {
-    name: 'Platform + AI agents', featured: true, for: 'The same system, with AI agents that do the repeated work.', monthly: PRICES.agents, lead: 'Everything in Platform, plus',
+    name: `With ${STUDIO}`, featured: true, price: 'Fixed price', unit: 'per project',
+    for: 'We set it up for your channels, move your data in and stay on call.',
+    cta: { href: '/studio#start', label: 'Talk to us' }, lead: 'Everything in Open source, plus',
     items: [
-      'Ten AI agents (preview): schedule, timing, ads, promos, fillers and more',
-      'The agent desk: every agent and what waits for you',
-      'Skills: teach an agent once',
-      'Runs on request, on a schedule or on an event',
-      'Validators connected to agents: the check-and-fix loop',
-      'Connect Claude, ChatGPT, Grok or your own agent through MCP',
-      'Priority support',
+      'Set-up on your servers or your cloud',
+      'Your catalog and templates moved in from spreadsheets or your current system',
+      'Connections to your playout, MAM and sales systems',
+      'Agents, skills and validators built for your channel’s rules',
+      'Training for your traffic and scheduling team',
+      'A written plan with scope, price and delivery date before we start',
+      'An optional monthly plan for support and changes',
     ],
   },
 ];
 
 const FAQ: FaqItem[] = [
-  { q: 'What counts as a channel?', a: 'One output with its own playlist. For time-shifted (+1) and regional feeds of a channel, ask us when you request a demo.' },
-  { q: 'Can we start without the agents and add them later?', a: 'Yes. You can move to Platform + AI agents at any time. Your catalog, templates, orders and validators stay as they are, and the agents start working on them.' },
-  { q: 'How do we start?', a: 'Request a demo. We look at your channels together, then set up a trial on your own catalog and templates.' },
+  { q: `Is ${BRAND} really free?`, a: `Yes. The whole platform, AI agents included, is open source under the ${LICENSE} license. There is no paid edition and no limit on channels or users.` },
+  { q: `What does the ${LICENSE} license mean for us?`, a: `You can run ${BRAND}, change it and use it for your own channels at no cost. If you change it and let other people use your changed version over a network, you offer them its source code under the same license.` },
+  { q: 'What do the AI agents cost?', a: 'Nothing from us. The agents think with your company’s own Claude, ChatGPT or Grok key, and the AI provider bills you for what they use.' },
+  { q: 'Who can set it up for us?', a: `Your own IT team, with the guide on GitHub, or ${STUDIO}: we set it up, move your catalog and templates in and connect your systems, at a fixed price agreed before we start.` },
 ];
 ---
 <Base
-  title={`Pricing: Broadcast Scheduling Software | ${BRAND}`}
-  description={`Two plans priced per channel: the complete scheduling and traffic platform for ${money(PRICES.platform)} a month, or with AI agents for ${money(PRICES.agents)} a month.`}
+  title={`Pricing: Free, Open-Source Broadcast Scheduling Software | ${BRAND}`}
+  description={`${BRAND} is free and open source (${LICENSE}), AI agents included. Run it yourself, or have ${STUDIO} set it up for your channels at a fixed price.`}
   current="pricing"
   jsonLd={[softwareApplication(Astro.site), faqPage(FAQ)]}
 >
-  <section class="container" data-pricing>
+  <section class="container">
     <div class="page-hero" style="align-items: center; text-align: center; margin-inline: auto">
-      <h1 class="h1 h1--page">Two plans. Everything included.</h1>
-      <p class="lead lead--lg" style="max-width: 640px">The complete broadcast scheduling and traffic platform, with or without AI agents. Priced per channel, with updates and support included.</p>
-      <div class="seg" role="group" aria-label="Billing period" style="margin-top: 8px">
-        <button type="button" aria-pressed="true" data-period="monthly">Monthly</button>
-        <button type="button" aria-pressed="false" data-period="yearly">Yearly <span class="badge badge--green" style="height: 20px; padding: 0 6px">2 months free</span></button>
-      </div>
+      <span class="chip chip--accent" style="align-self: center"><span class="chip__dot"></span>Open source · {LICENSE}</span>
+      <h1 class="h1 h1--page">Free and open source. AI agents included.</h1>
+      <p class="lead lead--lg" style="max-width: 660px">Run the complete broadcast scheduling and traffic platform on your own servers at no cost. When you want help, {STUDIO} sets it up for your channels at a fixed price.</p>
     </div>
 
     <div class="plans">
       {PLANS.map((p) => (
         <article class:list={['plan', { 'plan--featured': p.featured }]}>
           <div class="stack" style="--gap: 6px">
-            <div class="plan__name"><h2>{p.name}</h2>{p.featured && <span class="badge badge--accent" style="border-radius: 999px; height: 24px; padding: 0 10px">With AI agents</span>}</div>
+            <div class="plan__name"><h2>{p.name}</h2></div>
             <p class="muted" style="margin: 0; font-size: 15px">{p.for}</p>
           </div>
           <div class="stack" style="--gap: 2px">
-            <span class="plan__price"><span class="plan__amount" data-monthly={money(p.monthly)} data-yearly={money(yearlyMonthly(p.monthly))}>{money(p.monthly)}</span><span class="muted" style="font-size: 15px">per channel / month</span></span>
-            <span class="meta" data-part="billing">Billed monthly</span>
+            <span class="plan__price"><span class="plan__amount">{p.price}</span><span class="muted" style="font-size: 15px">{p.unit}</span></span>
           </div>
-          <a class:list={['btn', p.featured ? 'btn--primary' : 'btn--secondary']} href="/demo">Request a demo</a>
+          <a class:list={['btn', p.featured ? 'btn--primary' : 'btn--secondary']} href={p.cta.href}>{p.cta.label}</a>
           <div class="stack" style="--gap: 0">
             <span class="meta" style="font-weight: 500; padding-bottom: 12px">{p.lead}</span>
             <ul class="plan__list">
@@ -78,23 +81,8 @@ const FAQ: FaqItem[] = [
         </article>
       ))}
     </div>
-    <p class="meta" style="margin: 24px 0 0; text-align: center; font-size: 14px">Prices in US dollars per channel, excluding tax.</p>
+    <p class="meta" style="margin: 24px 0 0; text-align: center; font-size: 14px">The AI agents use your company’s own key for Claude, ChatGPT or Grok; the AI provider bills you for what they use.</p>
   </section>
 
-  <Faq title="Pricing questions" items={FAQ} />
+  <Faq title="Questions about open source and help" items={FAQ} />
 </Base>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-pricing]');
-  if (root) {
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-period]')];
-    root.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-period]');
-      if (!btn) return;
-      const yearly = btn.dataset.period === 'yearly';
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      root.querySelectorAll<HTMLElement>('[data-monthly]').forEach((el) => { el.textContent = (yearly ? el.dataset.yearly : el.dataset.monthly) ?? ''; });
-      root.querySelectorAll<HTMLElement>('[data-part="billing"]').forEach((el) => { el.textContent = yearly ? 'Billed yearly' : 'Billed monthly'; });
-    });
-  }
-</script>

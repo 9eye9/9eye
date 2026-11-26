@@ -1,5 +1,5 @@
 ---
-import { BRAND, NAV } from '../site';
+import { BRAND, NAV, GITHUB } from '../site';
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 
@@ -14,12 +14,14 @@ const { current } = Astro.props;
       {NAV.map((item) => <a href={item.href} aria-current={item.id === current ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <span class="spacer"></span>
+    <a class="btn btn--secondary btn--sm header-gh" href={GITHUB}><Icon name="code" size={16} stroke={2} />GitHub</a>
     <a class="btn btn--primary btn--sm" href="/demo">Request a demo</a>
     <details class="mnav">
       <summary aria-label="Menu"><Icon name="menu" size={22} /></summary>
       <nav class="mnav__panel" aria-label="Main">
         {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
         <a href="/contact">Contact</a>
+        <a href={GITHUB}>GitHub</a>
       </nav>
     </details>
   </div>

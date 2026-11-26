@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import { BRAND, PRICES, money } from '../site';
+import { BRAND, PRICES, money, GITHUB } from '../site';
 import { faqPage, type Faq as FaqItem } from '../seo';
 
 const AGENTS = [
@@ -78,11 +78,11 @@ const HOW = [
 ];
 
 const FAQ: FaqItem[] = [
-  { q: 'Are the AI agents available today?', a: 'They are in preview, as part of early access. Ask in the demo which agents fit your channel.' },
+  { q: 'Are the AI agents available today?', a: `Yes, in preview, as part of open-source ${BRAND}. Run them yourself from GitHub, or ask in a demo which agents fit your channel.` },
   { q: 'Which AI models do the agents use?', a: `You choose. The agents can run on the AI provider your company already trusts, and agents you build yourself connect through MCP with only the roles you grant.` },
   { q: 'What does an agent need to start working?', a: `Your channel in ${BRAND} — catalog, templates and orders — and the skills you give it: your channel’s rules and way of working, in plain words.` },
   { q: 'Can we turn an agent off, or use only some of them?', a: 'Yes. Each agent works only on the channels and jobs you give it, and only starts when you ask, on a schedule you set, or on the events you choose.' },
-  { q: 'What do the agents cost?', a: `They are part of the Platform + AI agents plan: ${money(PRICES.agents)} per channel per month, with all ten agents.` },
+  { q: 'What do the agents cost?', a: `Nothing from us: they are part of open-source ${BRAND}. They think with your company’s own Claude, ChatGPT or Grok key, and the AI provider bills you for what they use.` },
 ];
 ---
 <Base
@@ -158,8 +158,8 @@ const FAQ: FaqItem[] = [
 
   <section class="container section">
     <div class="cta cta--night">
-      <div><h2>Bring one channel. Watch the agents run it.</h2><p>Early access starts with a demo on a channel like yours, then a trial on your own catalog and templates.</p></div>
-      <a class="btn btn--primary" href="/demo">Request a demo</a>
+      <div><h2>Bring one channel. Watch the agents run it.</h2><p>{BRAND} is open source: run it yourself for free, or let us show it on a channel like yours and set it up on your own catalog and templates.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="/demo">Request a demo</a><a class="btn btn--night" href={GITHUB}>Get it on GitHub</a></div>
     </div>
   </section>
 

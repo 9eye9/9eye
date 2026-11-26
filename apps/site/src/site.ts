@@ -6,7 +6,12 @@ export const BRAND = '9eye';
 export const STUDIO = `${BRAND} Studio`;
 /** The studio's LinkedIn page (created 2026-11-03); listed as `sameAs` in the structured data. */
 export const STUDIO_LINKEDIN = 'https://www.linkedin.com/company/9eye-studio/';
-export const TAGLINE = 'AI-powered broadcast scheduling and TV traffic software for channels everywhere.';
+export const TAGLINE = 'Open-source broadcast scheduling and TV traffic software with AI agents built in, for channels everywhere.';
+
+/** 9eye is open source (user, 2026-11-27): where the code lives and its license. */
+export const GITHUB = 'https://github.com/9eye9/9eye';
+export const LICENSE = 'AGPL-3.0';
+export const LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html';
 
 /** Shown on every page; Cloudflare Email Routing forwards it to the studio's inbox (user, 2026-11-03). */
 export const EMAIL = 'studio@9eye.org';
@@ -14,13 +19,8 @@ export const WHATSAPP = '+1 971 480 9697';
 export const WHATSAPP_E164 = '+19714809697';
 export const WHATSAPP_URL = 'https://wa.me/19714809697';
 
-/** Prices in US dollars, per channel and month. Yearly billing gives two months free. */
-export const PRICES = {
-  currency: 'USD',
-  platform: 999,
-  agents: 2390,
-  yearlyMonthsPaid: 10,
-} as const;
+/** 9eye itself is free (open source, 2026-11-27); the studio's work is quoted per project. */
+export const PRICES = { currency: 'USD' } as const;
 
 /**
  * The demo and contact forms are e-mailed to the studio's inbox (the address of the Web3Forms account)
@@ -71,7 +71,8 @@ export const FOOTER = [
       { href: '/ai-agents', label: 'AI agents' },
       { href: '/platform', label: 'Platform' },
       { href: '/tv-traffic-software', label: 'TV traffic' },
-      { href: '/pricing', label: 'Pricing' },
+      { href: '/pricing', label: 'Free and open source' },
+      { href: GITHUB, label: 'Source code on GitHub' },
       { href: '/demo', label: 'Request a demo' },
     ],
   },
@@ -107,11 +108,3 @@ export const FOOTER = [
     ],
   },
 ] as const;
-
-export function money(value: number): string {
-  return '$' + value.toLocaleString('en-US');
-}
-
-export function yearlyMonthly(monthly: number): number {
-  return Math.round((monthly * PRICES.yearlyMonthsPaid) / 12);
-}

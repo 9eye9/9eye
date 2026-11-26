@@ -1,5 +1,5 @@
 // Structured data (schema.org JSON-LD) for search engines.
-import { BRAND, EMAIL, PRICES, STUDIO, STUDIO_LINKEDIN, TAGLINE, WHATSAPP_E164 } from './site';
+import { BRAND, EMAIL, PRICES, STUDIO, STUDIO_LINKEDIN, TAGLINE, WHATSAPP_E164, GITHUB, LICENSE_URL } from './site';
 
 export interface Faq { q: string; a: string }
 
@@ -84,14 +84,6 @@ export function article(site: URL | undefined, a: { headline: string; descriptio
 }
 
 export function softwareApplication(site?: URL) {
-  const offer = (name: string, price: number) => ({
-    '@type': 'Offer',
-    name,
-    price: String(price),
-    priceCurrency: PRICES.currency,
-    priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: PRICES.currency, unitText: 'per channel per month' },
-    ...(site ? { url: new URL('/pricing', site).href } : {}),
-  });
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -101,7 +93,10 @@ export function softwareApplication(site?: URL) {
     operatingSystem: 'Web',
     description: TAGLINE,
     ...(site ? { url: site.href } : {}),
-    offers: [offer('Platform', PRICES.platform), offer('Platform + AI agents', PRICES.agents)],
+    isAccessibleForFree: true,
+    license: LICENSE_URL,
+    sameAs: [GITHUB],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: PRICES.currency, ...(site ? { url: new URL('/pricing', site).href } : {}) },
   };
 }
 

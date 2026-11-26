@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FormResult from '../components/FormResult.astro';
 import Icon from '../components/Icon.astro';
-import { BRAND } from '../site';
+import { BRAND, STUDIO } from '../site';
 
 const KINDS = ['Series and entertainment', 'Film', 'Music', 'News', 'Sport and live', 'Kids', 'FAST and streaming', 'Public media'];
 const CHANNELS = [['1', '1'], ['2-5', '2 – 5'], ['6-20', '6 – 20'], ['20+', 'More than 20']];
@@ -18,7 +18,7 @@ const CHANNELS = [['1', '1'], ['2-5', '2 – 5'], ['6-20', '6 – 20'], ['20+', 
       <div class="stack" style="--gap: 14px; padding-top: 8px">
         <h2 style="margin: 0; font-size: 15px; font-weight: 600">In the demo</h2>
         <ul class="ticks">
-          {['A walk-through on a channel set up like yours', 'How your playout, MAM and current system connect', 'The AI agents in preview', 'Early-access pricing and next steps'].map((t) => (
+          {['A walk-through on a channel set up like yours', 'How your playout, MAM and current system connect', 'The AI agents in preview', `Running it yourself, or set-up by ${STUDIO}`].map((t) => (
             <li><Icon name="check" stroke={2} style="color: var(--accent)" />{t}</li>
           ))}
         </ul>

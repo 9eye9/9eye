@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import Shot from '../components/Shot.astro';
-import { BRAND } from '../site';
+import { BRAND, GITHUB } from '../site';
 import { faqPage, type Faq as FaqItem } from '../seo';
 
 const NEEDS = [
@@ -123,8 +123,8 @@ const FAQ: FaqItem[] = [
 
   <section class="container section">
     <div class="cta cta--light">
-      <div><h2>Bring one FAST channel. See it running on {BRAND}.</h2><p>Early access starts with a demo on a channel like yours, then a trial on your own catalog and templates.</p></div>
-      <a class="btn btn--primary" href="/demo">Request a demo</a>
+      <div><h2>Bring one FAST channel. See it running on {BRAND}.</h2><p>{BRAND} is open source: run it yourself for free, or let us show it on a channel like yours and set it up on your own catalog and templates.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="/demo">Request a demo</a><a class="btn btn--secondary" href={GITHUB}>Get it on GitHub</a></div>
     </div>
   </section>
 

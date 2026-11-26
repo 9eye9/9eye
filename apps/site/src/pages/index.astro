@@ -6,7 +6,7 @@ import Validators from '../components/Validators.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
-import { BRAND } from '../site';
+import { BRAND, GITHUB, LICENSE, STUDIO } from '../site';
 import { faqPage, softwareApplication, website, type Faq as FaqItem } from '../seo';
 
 const AGENTS = [
@@ -38,6 +38,7 @@ const CHANNELS = [
 
 const FAQ: FaqItem[] = [
   { q: 'What is broadcast traffic and scheduling software?', a: 'It plans what a TV channel airs: the catalog of programmes and commercials, the weekly templates, the orders that place series and spots, the frame-accurate playlist sent to playout, and the as-run log that confirms what went on air.' },
+  { q: `Is ${BRAND} open source?`, a: `Yes. ${BRAND} is open source under the ${LICENSE} license, AI agents included. Run it on your own servers for free, or ask ${STUDIO} to set it up for your channels.` },
   { q: 'What can AI agents do for a TV channel?', a: 'They take on the repeated work of a traffic and scheduling team: planning the next week, placing ads and promos, keeping fixed starts on time, filling gaps, re-flowing the day after a live overrun, checking playlists before export and reconciling the as-run log.' },
   { q: 'How does AI place commercials and promos?', a: 'The ad and promo placement agents read your booked spots and campaigns, then place them in breaks by your rules — clash codes, break lengths, minutes per hour, time windows — and give a reason for every placement. Spots that do not fit are proposed for other breaks.' },
   { q: 'Do the agents change our schedule without asking?', a: 'No. Agents can start on request, on a schedule or on an event, but every change waits for a person to approve it before it reaches playout. Each step is logged and can be undone.' },
@@ -49,19 +50,19 @@ const FAQ: FaqItem[] = [
 ];
 ---
 <Base
-  title={`AI Broadcast Scheduling & TV Traffic Software | ${BRAND}`}
-  description="Broadcast scheduling and TV traffic software with AI agents that plan the week, place ads and promos and keep every block on time, with your approval."
+  title={`Open-Source AI Broadcast Scheduling & TV Traffic Software | ${BRAND}`}
+  description="Open-source broadcast scheduling and TV traffic software. AI agents plan the week, place ads and promos and keep every block on time, with your approval."
   jsonLd={[website(Astro.site), softwareApplication(Astro.site), faqPage(FAQ)]}
 >
   <section class="night">
     <div class="container hero">
       <div class="hero__text">
-        <span class="chip chip--night"><span class="chip__dot"></span>Agentic AI · early access</span>
+        <span class="chip chip--night"><span class="chip__dot"></span>Open source · AI agents built in</span>
         <h1 class="h1">AI agents for broadcast scheduling and TV traffic.</h1>
-        <p class="lead lead--lg" style="max-width: 760px">{BRAND} is broadcast scheduling and traffic software with AI agents built in. They plan the week, keep every block on time, place ads, promos and fillers, and handle live changes — inside your rules, with your approval.</p>
+        <p class="lead lead--lg" style="max-width: 760px">{BRAND} is open-source broadcast scheduling and traffic software with AI agents built in. They plan the week, keep every block on time, place ads, promos and fillers, and handle live changes — inside your rules, with your approval.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/demo">Request a demo</a>
-          <a class="btn btn--night" href="#desk">Watch the agents work</a>
+          <a class="btn btn--night" href={GITHUB}>Get it on GitHub</a>
         </div>
       </div>
       <div id="desk"><AgentDesk /></div>
@@ -229,8 +230,8 @@ const FAQ: FaqItem[] = [
 
   <section class="container section">
     <div class="cta cta--night">
-      <div><h2>Bring one channel. Watch the agents run it.</h2><p>Early access starts with a demo on a channel like yours, then a trial on your own catalog and templates.</p></div>
-      <a class="btn btn--primary" href="/demo">Request a demo</a>
+      <div><h2>Bring one channel. Watch the agents run it.</h2><p>{BRAND} is open source: run it yourself for free, or let us show it on a channel like yours and set it up on your own catalog and templates.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="/demo">Request a demo</a><a class="btn btn--night" href={GITHUB}>Get it on GitHub</a></div>
     </div>
   </section>
 
