@@ -20,6 +20,11 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/mrtero22/9eye"><img alt="mrtero22/9eye MCP server" src="https://glama.ai/mcp/servers/mrtero22/9eye/badges/score.svg"></a>
+  <a href="https://m8ven.ai/mcp/mrtero22/9eye?s=readme"><img alt="M8ven Score" src="https://m8ven.ai/badge/mcp/mrtero22/9eye" height="20"></a>
+</p>
+
+<p align="center">
   <a href="https://9eye.org">Website</a> ·
   <a href="docs/README.md"><strong>Documentation</strong></a> ·
   <a href="#features">Features</a> ·
