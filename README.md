@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mrtero22/9eye/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mrtero22/9eye/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/9eye9/9eye/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/9eye9/9eye/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5fa04e?logo=nodedotjs&logoColor=white">
@@ -163,7 +163,7 @@ made by 9eye's own MCP tools. Every name is made up.
 A demo image with PostgreSQL, the API, the web app and two sample companies:
 
 ```bash
-docker build -t 9eye https://github.com/mrtero22/9eye.git
+docker build -t 9eye https://github.com/9eye9/9eye.git
 docker run --rm -p 4101:4101 9eye
 ```
 
@@ -177,7 +177,7 @@ around, not for real data.
 Requirements: **Node.js 20.19+**, npm, and **Docker** (for PostgreSQL). Everything binds to `127.0.0.1`.
 
 ```bash
-git clone https://github.com/mrtero22/9eye.git && cd 9eye
+git clone https://github.com/9eye9/9eye.git && cd 9eye
 cp .env.example .env          # set NINEEYE_DB_PASSWORD (also in both URLs) and NINEEYE_SECRET_KEY:
                               #   openssl rand -base64 32
 npm install
